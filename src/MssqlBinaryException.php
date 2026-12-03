@@ -23,7 +23,7 @@ class MssqlBinaryException extends \Exception
         }
     }
 
-    private function writeError(array $error, MssqlBinaryException $previous = null){
+    private function writeError(array $error, ?MssqlBinaryException $previous = null){
         $code = $error['code'];
         $message = $error['message']." (SQLSTATE: ".$error['SQLSTATE'].")";
         parent::__construct($message, $code, $previous);
